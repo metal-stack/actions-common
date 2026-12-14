@@ -142,4 +142,7 @@ jobs:
       runs-on: ${{ inputs.runs-on }}
       artifact-files: ${{ inputs.artifact-files }}
       artifact-name: ${{ inputs.artifact-name }}
-    secrets: inherit
+    secrets:
+      COSIGN_PRIVATE_KEY: ${{ secrets.COSIGN_PRIVATE_KEY }}
+      COSIGN_PASSWORD: ${{ secrets.COSIGN_PASSWORD }}
+      DOCKER_REGISTRY_PASSWORD: ${{ secrets.DOCKER_REGISTRY_PASSWORD }}
