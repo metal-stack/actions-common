@@ -147,7 +147,10 @@ jobs:
       artifact-files: ${{ inputs.artifact-files }}
       runs-on: ${{ matrix.runner }}
       artifact-name: ${{ inputs.artifact-name }}-${{ matrix.goos }}-${{ matrix.goarch }}${{ matrix.goarm && format('-{0}', matrix.goarm) || '' }}
-    secrets: inherit
+    secrets:
+      COSIGN_PRIVATE_KEY: ${{ secrets.COSIGN_PRIVATE_KEY }}
+      COSIGN_PASSWORD: ${{ secrets.COSIGN_PASSWORD }}
+      DOCKER_REGISTRY_PASSWORD: ${{ secrets.DOCKER_REGISTRY_PASSWORD }}
 
   go-build-multiarch:
     name: Build Multiarch Image
