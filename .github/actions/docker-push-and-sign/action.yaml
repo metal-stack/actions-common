@@ -46,6 +46,10 @@ inputs:
     description: Attests the built container image with an SBOM.
     required: false
     default: "true"
+  branch-tag-prefix:
+    description: The prefix of the container tag for branch pushes. Set to an empty string to tag with the plain branch name.
+    required: false
+    default: branch-
 
 outputs:
   push-image:
@@ -64,6 +68,8 @@ runs:
       - name: Make tag
         id: tag
         uses: $/.github/actions/push-tags
+        with:
+          branch-tag-prefix: ${{ inputs.branch-tag-prefix }}
 
       - name: Registry login
         uses: docker/login-action@v4

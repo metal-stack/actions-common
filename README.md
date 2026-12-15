@@ -35,6 +35,8 @@ Container images and OCI artifacts published by the workflows below are tagged b
 | `push` (tag)    | `<tag-name>`                             |
 | `pull_request`  | `pr-<pull-request-number>-<branch-name>` |
 
+The `branch-` prefix for branch pushes can be changed through the `branch-tag-prefix` input of the publishing workflows (it also affects the container tag patched into helm chart values). Set it to an empty string to tag with the plain branch name.
+
 Helm charts are stricter about semver tag names, so they use a different format:
 
 | Event           | Tag                               |
@@ -116,6 +118,7 @@ jobs:
       runs-on: ubuntu-latest
       artifact-files: ""
       artifact-name: go-build-artifact
+      branch-tag-prefix: branch-
 ```
 
 ### Go Build Multiarch `.github/workflows/go-build-multiarch.yaml`
@@ -212,6 +215,7 @@ jobs:
       runs-on: ubuntu-latest
       artifact-files: ""
       artifact-name: go-build-artifact
+      branch-tag-prefix: branch-
 ```
 
 ### Container Build `.github/workflows/container-build.yaml`
@@ -242,6 +246,7 @@ jobs:
       target: ""
       runs-on: ubuntu-latest
       artifact-files: ""
+      branch-tag-prefix: branch-
 ```
 
 ### Release Assets `.github/workflows/release-assets.yaml`
@@ -288,6 +293,7 @@ jobs:
       registry: ghcr.io
       registry-username: ${{ github.actor }}
       image-name: ${{ github.repository }}
+      branch-tag-prefix: branch-
 ```
 
 ### GCP Bucket Push `.github/workflows/gcp-bucket-push.yaml`
