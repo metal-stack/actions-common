@@ -57,6 +57,12 @@ on:
         required: false
         type: string
 
+      branch-tag-prefix:
+        description: The prefix of the container image tag for branch pushes. Set to an empty string to tag with the plain branch name.
+        default: branch-
+        required: false
+        type: string
+
     outputs:
       container-build-artifacts:
         description: The uploaded build artifacts in case artifact-files were provided.
@@ -116,6 +122,7 @@ jobs:
           context: ${{ inputs.context }}
           target: ${{ inputs.target }}
           sbom: true
+          branch-tag-prefix: ${{ inputs.branch-tag-prefix }}
         if: inputs.push
 
       - uses: actions/upload-artifact@v7

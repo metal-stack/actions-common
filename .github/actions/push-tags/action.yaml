@@ -7,6 +7,10 @@ inputs:
     description: The folder name to use for pushes to the default branch.
     required: false
     default: stable
+  branch-tag-prefix:
+    description: The prefix of the container tag for branch pushes. Set to an empty string to tag with the plain branch name.
+    required: false
+    default: branch-
 
 outputs:
   container_tag:
@@ -28,7 +32,7 @@ runs:
       run: |
         [[ "${GITHUB_EVENT_NAME}" == 'pull_request' ]] && echo "container_tag=pr-$(echo $GITHUB_REF | awk -F / '{print $3}')-${GITHUB_HEAD_REF##*/}" | tee -a $GITHUB_OUTPUT || true
         [[ "${GITHUB_EVENT_NAME}" == 'release' ]] && echo "container_tag=${GITHUB_REF##*/}" | tee -a $GITHUB_OUTPUT || true
-        [[ "${GITHUB_EVENT_NAME}" == 'push' && "${GITHUB_REF_TYPE}" == 'branch' ]] && echo "container_tag=branch-${GITHUB_REF##*/}" | tee -a $GITHUB_OUTPUT || true
+        [[ "${GITHUB_EVENT_NAME}" == 'push' && "${GITHUB_REF_TYPE}" == 'branch' ]] && echo "container_tag=${{ inputs.branch-tag-prefix }}${GITHUB_REF##*/}" | tee -a $GITHUB_OUTPUT || true
         [[ "${GITHUB_EVENT_NAME}" == 'push' && "${GITHUB_REF_TYPE}" == 'tag' ]] && echo "container_tag=${GITHUB_REF##*/}" | tee -a $GITHUB_OUTPUT || true
 
     - name: Make helm tag

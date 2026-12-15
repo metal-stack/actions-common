@@ -26,6 +26,12 @@ on:
         required: false
         type: string
 
+      branch-tag-prefix:
+        description: The prefix of the artifact tag for branch pushes. Set to an empty string to tag with the plain branch name.
+        default: branch-
+        required: false
+        type: string
+
     secrets:
       COSIGN_PRIVATE_KEY:
         required: true
@@ -63,6 +69,8 @@ jobs:
       - name: Make tag
         id: tag
         uses: $/.github/actions/push-tags
+        with:
+          branch-tag-prefix: ${{ inputs.branch-tag-prefix }}
 
       - name: Install Oras
         uses: oras-project/setup-oras@v2

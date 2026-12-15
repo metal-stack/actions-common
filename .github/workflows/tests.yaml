@@ -98,3 +98,4 @@ jobs:
     with:
       artifact-type: release-vector
       image-name: ${{ github.repository }}-release-vector
+      branch-tag-prefix: ""
